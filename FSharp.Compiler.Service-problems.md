@@ -1,0 +1,34 @@
+FSharp.Compiler.Service (2.0.0.2) で確認
+
+# メソッドの引数、戻り値がfloatに推論された場合に`float<MeasureOne>`が返る
+なぜか単位?のようなものが付いてくる。
+
+再現コード
+```
+type A() =
+  static member InferencedFloatType(x) = 0.0 + x
+```
+明示的に型を指定すると発生しない。
+```
+type A() =
+  static member FloatType(x: float): float = 0.0 + x
+```
+int, singleでは発生しない。
+
+# デバッグメッセージが標準出力に表示される。
+`mscorlib`の要素（どの要素かは特定していない）にアクセスすると
+
+> C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework.NETFramework\v4.5\mscorlib.dll: unexpected native type, nt = 47
+
+と表示される。
+
+無理やり表示させなくしよう。
+```fsharp
+  typeof<FSharpChecker>.Assembly.GetType("Microsoft.FSharp.Compiler.AbstractIL.Diagnostics")
+  |> Option.ofObj
+  |> Option.bind (fun diagMod -> diagMod.GetMember("diagnosticsLog", BindingFlags.NonPublic ||| BindingFlags.Static) |> Array.tryHead)
+  |> Option.bind (tryUnbox<PropertyInfo>)
+  |> Option.bind (fun x -> x.GetValue(null) |> Option.ofObj)
+  |> Option.bind (tryUnbox<ref<Option<System.IO.TextWriter>>>)
+  |> Option.iter (fun x -> x := None)
+```
