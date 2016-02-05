@@ -1,7 +1,14 @@
 FSharp.Compiler.Service (2.0.0.2) で確認
 
-# メソッドの引数、戻り値がfloatに推論された場合に`float<MeasureOne>`が返る
+# 推論された`float`がいろいろとおかしい
+メソッドの引数、戻り値がfloatに推論された場合に`float<MeasureOne>`が返る
 なぜか単位?のようなものが付いてくる。
+
+分かっていること
+
+1. `(t: FSharpType).TypeDefinition.FullName`が`Microsoft.FSharp.Core.float`1`
+2. `(t: FSharpType).IsAbbreviation`が`false`
+3. `(t: FSharpType).GenericArguments`に`MeasureOne`が含まれる
 
 再現コード
 ```
