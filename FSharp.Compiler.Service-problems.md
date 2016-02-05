@@ -6,7 +6,7 @@ FSharp.Compiler.Service (2.0.0.2) で確認
 
 分かっていること
 
-1. `(t: FSharpType).TypeDefinition.FullName`が`Microsoft.FSharp.Core.float`1`
+1. `(t: FSharpType).TypeDefinition.FullName`が"Microsoft.FSharp.Core.float`1"
 2. `(t: FSharpType).IsAbbreviation`が`false`
 3. `(t: FSharpType).GenericArguments`に`MeasureOne`が含まれる
 
